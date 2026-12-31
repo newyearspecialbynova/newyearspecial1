@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter From The GOAT</title>
+<title>New Year Special</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -106,6 +106,13 @@ h1{
  transform:translateY(-1px) scale(.98);
 }
 
+.btn:disabled{
+ opacity:.42;
+ cursor:not-allowed;
+ transform:none;
+ box-shadow:none;
+}
+
 .small-note{
  margin-top:25px;
  font-size:10px;
@@ -159,14 +166,132 @@ h1{
 
 @keyframes blink{50%{opacity:0}}
 
-.footer-actions{
- margin-top:35px;
- display:none;
+/* NAME & PASSWORD STEP */
+
+.name-input{
+ width:min(420px,100%);
+ padding:18px 26px;
+ margin:16px auto 0;
+ display:block;
+ background:#fff9ecd9;
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+ border:1.5px solid #8c591f59;
+ outline:none;
+ font-family:inherit;
+ font-size:16px;
+ text-align:center;
+ color:#34210d;
+ border-radius:999px;
+ box-shadow:0 12px 30px #8d4b261a,inset 0 1px 0 #ffffff;
+ transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,transform .25s ease;
 }
+
+.name-input:focus{
+ background:#fffdf7;
+ border-color:#34210d;
+ transform:translateY(-2px);
+ box-shadow:0 16px 36px #8d4b2629,0 0 0 5px #fff2be9c;
+}
+
+.name-hint{
+ font-size:12px;
+ min-height:20px;
+ margin:16px 0 28px;
+ opacity:.78;
+ font-weight:500;
+ padding:0 12px;
+}
+
+#gameNext{margin-top:10px}
+
+/* LOADING */
+
+.loading-track{
+ width:min(420px,90%);
+ height:12px;
+ background:#fff5d1b8;
+ border:1px solid #ffffffa6;
+ margin:35px auto 16px;
+ border-radius:999px;
+ overflow:hidden;
+ padding:2px;
+ box-shadow:inset 0 2px 6px #8d4b2624;
+}
+
+.loading-fill{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#523414,#34210d);
+ border-radius:999px;
+ transition:width .12s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* LETTER */
+
+.letter{
+ width:min(720px,100%);
+ background-color:#fffdf5;
+ padding:clamp(30px,7vw,68px);
+ text-align:left;
+ border-radius:32px;
+ border:1px solid #ffffffd4;
+ box-shadow:0 28px 80px #7a461c3d,inset 0 1px 0 #ffffff;
+ background-image:repeating-linear-gradient(
+  transparent,
+  transparent 37px,
+  #b9c8df55 38px
+ );
+}
+
+.letter-top{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#7d8ea7;
+ margin-bottom:45px;
+}
+
+.letter-top span{
+ padding:6px 14px;
+ border-radius:999px;
+ background:#eef3fb;
+}
+
+.letter h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,7vw,55px);
+ color:#243d79;
+ font-weight:500;
+ margin-bottom:25px;
+}
+
+.letter-content{
+ font-family:'Caveat',cursive;
+ font-size:23px;
+ color:#244d94;
+ line-height:1.65;
+}
+
+.letter-content p{margin-bottom:22px}
+
+.signature{
+ font-family:'Caveat',cursive;
+ color:#193f91;
+ font-size:30px;
+ margin-top:40px;
+}
+
+.footer-actions{text-align:center;margin-top:35px}
 
 @media(max-width:500px){
  .eyebrow{letter-spacing:3px}
  .dialogue{padding:28px 22px;border-radius:26px}
+ .letter{padding:30px 24px;border-radius:24px}
+ .name-input{padding:16px 22px}
  .btn{padding:16px 34px}
 }
 </style>
@@ -179,7 +304,7 @@ h1{
 <!-- MUSIC PLACEHOLDER
      Replace song.mp3 with your actual audio filename.
      Put the audio file in the same folder as index.html.
-     Music starts on the first button click.
+     Music starts on the first button click and plays until the letter.
 -->
 
 <audio id="bgMusic" preload="auto" loop="false">
@@ -196,27 +321,120 @@ h1{
    Hand-coded lil something by DA GOAT(Me)
   </p>
   <button class="btn" onclick="beginExperience()">Let's begin ↗</button>
-  
+  <p class="small-note">TAKE YOUR TIME. ENJOY THE MOMENT.</p>
  </div>
 </section>
 
-<!-- PAGE 2 (FINAL PAGE) -->
+<!-- PAGE 2 -->
 
 <section class="page" id="page2">
  <div class="container">
-  <div class="eyebrow">HAPPYYY NEWWW YEARRRRRR!!!</div>
+  <div class="eyebrow">HAPPYYYYY NEWWW YEARRRR!!!</div>
   <h1 style="font-size:clamp(40px,7vw,65px);margin-bottom:35px">
+   Before we begin...
   </h1>
 
   <div class="dialogue">
-   <div class="dialogue-label">A letter from DA GOAT</div>
+   <div class="dialogue-label">A wish from DA GOAT</div>
    <div id="typedText"></div><span class="cursor" id="cursor"></span>
   </div>
 
-  <div class="footer-actions" id="finalActions">
-  
-   <p class="small-note">THE END.</p>
+  <button class="btn" id="nextDialogue" style="margin-top:35px;display:none" onclick="goTo(3)">
+   What's next? ↗
+  </button>
+ </div>
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+ <div class="container">
+
+  <div class="eyebrow">Identify Yourself</div>
+
+  <h1 style="font-size:clamp(45px,8vw,75px)">
+   Who goes<br>there?
+  </h1>
+
+  <p class="subtitle">
+   Before receiving your exclusive letter,
+   enter your name and secret password to verify the guest list.
+  </p>
+
+  <input class="name-input" id="visitorName"
+   placeholder="Your name goes here..." maxlength="30" autocomplete="off">
+
+  <input class="name-input" id="visitorPassword" type="password"
+   placeholder="Your password goes here..." maxlength="40" autocomplete="off">
+
+  <p class="name-hint" id="nameHint">
+   Enter your name and password to continue.
+  </p>
+
+  <button class="btn" id="gameNext" disabled onclick="startLoading()">
+   Continue ↗
+  </button>
+
+  <p class="small-note">NAME IS CASE-INSENSITIVE. PASSWORD IS CASE-SENSITIVE.</p>
+
+ </div>
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+ <div class="container">
+  <div class="eyebrow">Almost thereeee</div>
+
+  <h1 style="font-size:clamp(40px,7vw,75px)">
+   Patience,<br>is the key.
+  </h1>
+
+  <p class="subtitle">
+   Loading the letter DA GOAT wrote for you.
+  </p>
+
+  <div class="loading-track">
+   <div class="loading-fill" id="loadingFill"></div>
   </div>
+
+  <div id="loadingPercent">0%</div>
+  <p class="small-note">SOME THINGS ARE WORTH WAITING FOR.</p>
+ </div>
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+ <div class="container">
+
+  <div class="eyebrow">DA letter</div>
+
+  <div class="letter">
+
+   <div class="letter-top">
+    <span>PERSONAL LETTER</span>
+    <span>FROM THE GOAT'S DESK</span>
+   </div>
+
+   <h2 id="letterHeading">Dear Friend,</h2>
+
+   <div class="letter-content" id="letterContent"></div>
+
+   <div class="signature">
+    Yours ridiculously,<br>
+    DA GOAT.
+   </div>
+
+  </div>
+
+  <div class="footer-actions">
+   <button class="btn" onclick="restart()">
+    Experience it again ↻
+   </button>
+   <p class="small-note">END OF TRANSMISSION.</p>
+  </div>
+
  </div>
 </section>
 
@@ -366,6 +584,12 @@ function goTo(number){
   stopConfetti();
  }
 
+ if(number===3){
+  const input=document.getElementById('visitorName');
+  updateSubmitButton();
+  setTimeout(()=>input.focus(),50);
+ }
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -381,13 +605,13 @@ I hopeeeeee your 2027 is packed with surprises and full of experiences that u lo
 
 well ahmmm-ahmm coming to the main matter...
 
-This is something like a monument I made for people who made my 2026 veryyy special. Every person brings something different into our lives, and I'm glad I got to experience a little bit of yourssss.
+This is something I made for people who made my 2026 veryyy special. Every person brings something different into our lives, and I'm glad I got to experience a little bit of yourssss.
 
 Thank you for coming into my life GNG, I very much appreciate having you as a part of my year 😋😋. And I hope I did some shi in yours too, didn't I 🤨.
 
 
 hehehehe and besides, I AM A GOATED COMPANION whose chalant personality is irresistable to befriend 😋
-SO I MADE THIS V V LIL CORNER OF THE INTERNET FOR Y'ALL, SO IF YOU ARE HERE, THEN CONGRATULATIONS!!!, YOU MEAN SOMETHING TO ME n I CARE ABOUT YOU.
+SO I MADE THIS V V LIL CORNER OF THE INTERNET FOR Y'ALL, ENJOYYYYYY.
 
 Thank you for being here. Have an absolutely wonderful year, u deserve it.
 
@@ -403,11 +627,11 @@ function startTyping(){
  clearTimeout(dialogueTimer);
  const element=document.getElementById('typedText');
  const cursor=document.getElementById('cursor');
- const actions=document.getElementById('finalActions');
+ const next=document.getElementById('nextDialogue');
 
  element.textContent='';
  cursor.style.display='inline-block';
- actions.style.display='none';
+ next.style.display='none';
 
  let i=0;
 
@@ -417,7 +641,7 @@ function startTyping(){
    dialogueTimer=setTimeout(type,8);
   }else{
    cursor.style.display='none';
-   actions.style.display='block';
+   next.style.display='inline-block';
   }
  }
 
@@ -425,19 +649,296 @@ function startTyping(){
 }
 
 // ==================================
+// INDIVIDUAL LETTER DATABASE
+// ==================================
+
+const letters={
+
+"Fang":[
+"Fang,",
+"Omg twin, what do I even say? I still remember us chatting for the first time in that random ahh GC and how we clocked in so quickly. I remember sending my pictures and you guys turning them into stickers and spamming the hell out of them 😭. Our evening and late-night calls, talking about life and literally everything, and me nagging you to watch One Piece until you finally did 😋.",
+"Although time somehow managed to build a little gap between us, I genuinely remember everything, twin. My 2026 summer was so much better because of you and our friendship. I'm genuinely grateful for all those memories, all the laughs and for having you in my life. Love you, brother.",
+"Thank you for everything, mate. Here's to making many more memories together."
+],
+
+"Kath":[
+"Kathhhhhhhhhhhhhhhh,",
+"ILYSM BBGGGGG 😭❤️ You are genuinely one of the best people I got to meet this year, although you DID lie about being 16 😍✌🏻. You are so peakkkk twinnn, and I genuinely hope you never forget how amazing you are. You deserve the absolute best of everything in this world.",
+"Never be afraid to be yourself, never think you are any lesser than you actually are, because YOU DA GOATTTT. I still remember meeting you in that random ahh GC, and honestly, gotta be thankful to the internet for bringing us together HAHAHA.",
+"May all your dreams come true, may you achieve everything your heart wants this year, and may you stay vampireee forevahhhh. Happy New Yearrrrr! Enjoy every bit of this year, no matter whatttt."
+],
+
+"Shampoo":[
+"Shampoo,",
+"Bakaaaa, how's everything goingggg? Muhehehhe, alright alright, I will talk nicelyyy. You know whaaaa, this year is sooo peakkk becauseee I found my dearesttt and lovelyyyy twinsyyyyy 😛😛😛. Thanks to that fck ahh WhatsApp group, I got to meet youuu, and honestly, you are very very rareee and specialll ✨✨✨. And who would've expected that a mf (me) who hated EFLU to the core would end up loving it like his soulmateee lollllllll.",
+"I hopeeeee you enjoyed this yearrrr (ofc u enjoyed the second part cus I was in it 😋😋). I would also like to take this opportunity to say that I am sowwyyy for distancing myself a bit. U see, because of my ADHD, when I'm stimulated too much, I get tired and find it difficult to attend extra social events. This is not an excuseee, okieee. I am backkkk, your twinsyyy is back more than everrr and will never ignore u everrr.",
+"There's still a chance I might come to JNU (in your dreams). Whatevahhhh, ILYSMSMSMSMSMSMSMSMMMMMMMMMMMM. U practically can't love me moreeee. I hope 2027 is the year we finally meettt, and I hope we spenddd all our New Years togetherrrr (even online 😡😡).",
+"With lots and lots of loveeee, your twinsyyy."
+],
+
+"Aishuuuuu":[
+"Aishuuuuu,",
+"First of alll, ILYSMSMSMSMSMSM BBGGGGG 😭❤️❤️ Second of all, HAPPIEEEE NEW YEARRRRRR!!!!!!!! I am genuinely sooooo lucky to have met you this yearrrr. One of the PEAK human beings I got to meet frrr. Thank you for being my GOATED HG, you da goatest goattttt 😭😭❤️.",
+"Never ever settle for less, okayyyyy? You deserve the absolute best of everythinggggg, and I genuinely hope life gives you all of it and moreeee. I hope this year is filled with the most beautiful experiences, stupid laughs, random happiness and everythingggg your heart wants. Enjoyyyy this year no matter whatttt, and never forget how amazing you areeeee.",
+"Btw, I won't forget your nameee againnn, I remember it veryyyy welllll 😋😋😋. Ee madhya marchipoyav nannu, kodtha marchipothe 😡😡😡. Anywaysssss, ILYSMSMSMSMSMSM once againnnn, HAPPY NEW YEARRRR BBGGGGG!!!! ❤️❤️"
+],
+
+"Daphne":[
+"Dear Daphne,",
+"Happiestttttt New Yearrrrrr!!!! I still remember how on a random day I found ur acc through ur Journal of Daphne, followed your acc and dm'd u hi lol n YOU KNOW BALL 😭😭😭, Imagine if u neverrr posted videos on that journals of daphne acc, I would've never found u and we would've never gotten our arcccc. Lollll, I was scared to approach u after Odyssey, but then I thought fck itttt and talkeddd, and that was genuinely one of the besttt decisions I made in 2026 cus WDYMMMM I got to meet such a lovely friend and sistahhhh who would care for me even when I feel like a piece of shit 😭❤️.",
+"I love u sooo muchhhhh, and I genuinely hope u never forget how precious u areeee. I wishhhhh that u get everything u dream of in 202777 and that u get the best and the epitome of everything, alwaysssssss.",
+"Let's make lots and lots of moreee memoriesss togetherrr, have the most random conversations, laugh at the stupidest things and obviously watch Secret Wars together 😋😋. With lots and lots of loveeee, HAPPY NEW YEARRRRR ❤️"
+],
+
+
+
+"Sisader":[
+"sisaderrrrr,",
+"I still wonder why u called me birader out of all people in existence 😭😭🥀🥀. I still can't wrap my head around the fact that I am ur big biraderrr, BUT I've come to terms with it because I got no option when I got such a cuteeee n lovelyyyy sisaderrrr 😼. Muhehehehehe, I love you sooo muchhhhhhh, u can't love me more than I do 😋.",
+"Thank you for makinggg my 2026 moreee specialll. Btw, I spoke to Kenny cus u never made us talk 😡😡😡. No diversion, I would never understand why u were scared of me in your own way in the beginning 😭😭. And all of thissss mixed together makes youuu my dearestttt sisaderrrr.",
+"I wish that u get the best of everything u wish for, lots of moneyyyyy 😋😋😋 and all the happiness in the worldddd. Stay the sameee, and let's make lots more memories togetherrrr.",
+"With lots of loveeee, HAPPIESTTTTT NEW YEARRRRR ❤️"
+],
+
+"Landlord":[
+"Twin,",
+"My nga, my twin, my soul mate even though you've been less promising from a while, I genuinely love you from the bottom of my heart my twigga 😍😍😍",
+"hehehe looking back I am grateful that I spoke to u about things I didn't speak with anyone and especially that convo at cement bench inside basheer, one of my favourite memories, although u are not twinning anymore may we have more good experiences together 😋",
+"With lots of love, Happiesttttt New yearrrr son, may u get everything u wish and what's best for you, i don't love you anymore 😡(jk jk), stay happy son ."
+],
+
+"Gauk_Gauk":[
+"Gauk Gauk,",
+"I still don't know who u are, u made it here just cus I like ur vibe n ur username, u are cool gng 😍😍",
+"Happiesttttttt New Yearrrrrrrrr 🥳🥳🥳, I hope I get to know u this year, istg imma kms if i find out you are a first year 😭😭🙏🏻🙏🏻",
+"May you get everything what u wish for and the best of things actuallyyy, and may u meet me irl with ur identity 😭🙏🏻 ."
+],
+
+"Gargie":[
+"Gargieeee,",
+"Gargieeeeeeeeeee, oh my gawd I got a lot to yap, where do I start ummm from saying that youuu alwaysss look out for me orrrr from saying that you never make me feel left out???? 😋😋😋.",
+"I would like to take a moment n say that u are one of the bestt hooman beingsss that I met in 2026, Thank you sooooo muchhh for being my friend gargieee, you have never made me feel left outtt and I mean itttt like actuallyy mean it, I am not wrting ts to anyone else, thank you for always remembering meee, I still remember meeting u first while I was sitting with nihara on a random ahh eveninggg, and ofc u da real prodigyyy not me 😋😋😋, if i ever hurt u unintentionallyyy i am sooo sorryyyyy okieeee.",
+"With lots of love Happiesttttt Newww Yearrrrrr, I wishhhh you get besttt of everythinggggg and I hope we will make lot of more memories togetherrr."
+],
+
+"My_GOAT":[
+"Rishi,",
+"The first time I spoke with you was after my departmental freshers dudeee 😭😭🙏🏻🙏🏻, you have crazy auraaa twin 😍, I enjoy when I spend time with you, btw thanks for understanding the artistic desire in me to get dragged and beaten and for playing along perfectlyyy 😋😋",
+"You areee my GOAT twinnn, I wishhh you get whatever u wish for and best of everything and a wardrobe full of clothes acc to ur taste 😋😋, hope we get to hangout moreee 😍 .",
+"With lots of love HAPPIESTTT NEW YEARRRRR 🥳🥳🥳!!!!."
+],
+
+"Adhi":[
+"Adhi my GOAT,",
+"You met me at very GOATED time of my life twin, lolll kidding, you saved me at my lonliest times dude, even though I am very social in the campus, not everyone clocked like u clocked with me, I enjoyed every moment I spent with you talking around, there's a familiarity with u and I like it and ofc u catch almost every ball I throw that requires ridiculous amount of screen time 😍😍😍   .",
+"I love you twin 😍😍😍 and I wish the best of everything for you, hope we make a lot of memories together 😛, and I wish you get loads of money and enjoy life to the peakestt",
+"With lots of love HAPPIESTTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Krit":[
+"Daughter from the play,",
+"You give off reallyyy good vibesss twinnn that's why you are one of my GOATs, I hope I get to spendd timeee with youuu 😋😋😋, in search of GOATS I am in 😛😛😛",
+"I wishhhh that you get whatever u wishhh forrr and lots of money and be blessed by my Aura",
+"with lotsss of loveeee HAPPIESTTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Bicep_nerd":[
+"MY GOATESSSST GOATTTT,",
+"you know whaaa I always thought I've seen u somewhere but I never remembered where exactly until veryy recentlyyy, and if i remember it correct, I could be 100 percent wrong but it was at dharna chowk ig 😍🥀.",
+"whatevahhh you one of the peakest hoomans I met here w lot of ball knowledge, I hopeee I get to spend moreee timeee and learn from the GOAT herself the secrets of universe, thank you for listenting to my random yaps, you better 😡 n ofc u shall be blessed with my aura, btw this is your last semester ryt???, omggg my GOAT leaving after few monthsss meanwhile I still hv lot of ball knowledge to cover in such short time😭🥀 (well I am getting detained so works ig 😍😛)",
+"With lots of loveee HAPPIESTTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Gautam":[
+"GOAT,",
+"Give me some motivation to watch sopranos anna 😍🙏🏻, anywaysss I would like to take a moment to appreciate your outfits very very peakk actuallyyy, and I hope one day I would gain as much as ball knowledge u have 😍,  .",
+"I wish you a wallet with unlimited money and best of everythinggg 😋😋😋, I hope that I will get to spend more time with u in 2027 😍 I enjoy spending time with you GNG, let's spend more time in near future (I am getting detained anyways 😍) n take me to yo flat.",
+"With lots of loveee  HAPPIESTTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Say-jal":[
+"Say-jal,",
+"Bless me w your ball knowledge in this new year 😍🙏🏻, u always seem like one with the ultimate wisdom stored in her mind 😭✌🏻 ",
+"I wish you whatever works for u ig, maybe best of what u wish forrr 😛, n I hope I get to spend more time w you, this is ur last semester ryttt??? 😭😭😭, omgggg nooo😭",
+"With lots of loveee, HAPPIESTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Sam":[
+"Sammmm,",
+"I hopeeee we get to spenddd timeeeee, and I will make sureeee to be the most chalant self whenever u come into my radarr 😋😋😋.",
+"I wish the best of everythingggg and n I wish u gettt whatever wishh forrrr.",
+"With lots of loveee, HAPPIESTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+],
+
+"Sumedha":[
+"Sumedhaaaaaaaa,",
+"I still remember randomlyyyy dming u before collegeee and u were one of my very firsttt friendsss from uniii, I would like to take this oppurtunity to say that I am very sowwwyyyyy for all the dumb ahh autistic things I've done this yearrrr, very very chollyyyy 😭😭😭.",
+"Thank you for beingggg my frienddd, Thank you for asking me why am I not looking well whenever u see my down, I can't thank you enoughhhh, you are one of my bestesttt friendsss in the uni n ilysmmmm, I wish the best of things for youuu in everythinggg this yearrrr.",
+"With lots of loveee, HAPPIESTTTT NEW YEARRRRR 🥳🥳🥳🥳!!!!."
+
+]
+
+
+};
+
+// ==================================
+// PASSWORDS FOR EACH NAME (EDIT THESE)
+// ==================================
+
+const passwords={
+ "Fang":"fang_nga",
+ "Kath":"kath123",
+ "Shampoo":"sambar123",
+ "Aishuuuuu":"hilol123",
+ "Daphne":"hehe123",
+ "Sisader": "scuba123",
+ "Landlord":"bluesmurfnga123",
+ "Gauk_Gauk": "lol123",
+ "Gargi":"girlme123",
+ "My_GOAT":"rishi123",
+ "Adhi":"twin123",
+ "Daughter":"play123",
+ "Krit":"lol123",
+ "Bicep_nerd": "goat123",
+ "Gautam": "goat56",
+ "Sam": "sam123",
+ "Say-jal": "hehe123",
+ "Sumedha": "myprend123"
+};
+
+// ==================================
+// STRICT NAME + PASSWORD VALIDATION (ON SUBMIT)
+// ==================================
+
+const visitorInput=document.getElementById('visitorName');
+const passwordInput=document.getElementById('visitorPassword');
+const gameNextBtn=document.getElementById('gameNext');
+const nameHint=document.getElementById('nameHint');
+
+function findMatchedLetterName(raw){
+ const normalized=raw.replace(/\s+/g,' ').trim().toLowerCase();
+ if(!normalized) return null;
+ return Object.keys(letters).find(name=>name.toLowerCase()===normalized) || null;
+}
+
+function updateSubmitButton(){
+ const hasName=visitorInput.value.trim().length>0;
+ const hasPassword=passwordInput.value.length>0;
+
+ gameNextBtn.disabled=!(hasName && hasPassword);
+ nameHint.textContent="Enter your name and password to continue.";
+}
+
+visitorInput.addEventListener('input',updateSubmitButton);
+passwordInput.addEventListener('input',updateSubmitButton);
+
+[visitorInput,passwordInput].forEach(input=>{
+ input.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !gameNextBtn.disabled){
+   startLoading();
+  }
+ });
+});
+
+// ==================================
+// PERSONALISE THE FINAL LETTER
+// ==================================
+
+function createLetter(){
+
+ const matchedName=findMatchedLetterName(visitorInput.value);
+ const heading=document.getElementById('letterHeading');
+ const content=document.getElementById('letterContent');
+
+ content.innerHTML='';
+
+ if(!matchedName || passwordInput.value!==passwords[matchedName]){
+  heading.textContent='Access Denied,';
+  const p=document.createElement('p');
+  p.textContent='Username or password might be incorrect.';
+  content.appendChild(p);
+  return;
+ }
+
+ heading.textContent='Dear '+matchedName+',';
+ const paragraphs=letters[matchedName].slice(1);
+
+ paragraphs.forEach(paragraph=>{
+  const p=document.createElement('p');
+  p.textContent=paragraph;
+  content.appendChild(p);
+ });
+}
+
+// ==================================
+// LOADING
+// ==================================
+
+let loadingInterval=null;
+
+function startLoading(){
+
+ const matchedName=findMatchedLetterName(visitorInput.value);
+ const enteredPassword=passwordInput.value;
+
+ if(!matchedName || enteredPassword!==passwords[matchedName]){
+  nameHint.textContent="Username or password might be incorrect.";
+  return;
+ }
+
+ nameHint.textContent="";
+ clearInterval(loadingInterval);
+ goTo(4);
+
+ let progress=0;
+
+ const bar=document.getElementById('loadingFill');
+ const percentage=document.getElementById('loadingPercent');
+ bar.style.width='0%';
+ percentage.textContent='0%';
+
+ loadingInterval=setInterval(()=>{
+  progress++;
+  bar.style.width=progress+'%';
+  percentage.textContent=progress+'%';
+
+  if(progress>=100){
+   clearInterval(loadingInterval);
+   loadingInterval=null;
+   createLetter();
+   goTo(5);
+  }
+ },30);
+}
+
+// ==================================
 // RESTART
 // ==================================
 
 function restart(){
+
  stopConfetti();
  clearTimeout(dialogueTimer);
+ clearInterval(loadingInterval);
+ loadingInterval=null;
 
  music.pause();
  music.currentTime=0;
 
+ visitorInput.value='';
+ passwordInput.value='';
+ gameNextBtn.disabled=true;
+ nameHint.textContent="Enter your name and password to continue.";
+
+ document.getElementById('loadingFill').style.width='0%';
+ document.getElementById('loadingPercent').textContent='0%';
+
  document.getElementById('typedText').textContent='';
  document.getElementById('cursor').style.display='inline-block';
- document.getElementById('finalActions').style.display='none';
+ document.getElementById('nextDialogue').style.display='none';
+
+ document.getElementById('letterHeading').textContent='Dear Friend,';
+ document.getElementById('letterContent').innerHTML='';
 
  typeWelcome();
  goTo(1);
